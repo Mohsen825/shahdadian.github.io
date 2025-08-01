@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>تحلیل مظنه طلا</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f9f9"/>
+  <link rel="manifest" href="manifest.json">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js');
+    }
+  </script>
+  <style>
+    body {
+      font-family: sans-serif;
+      direction: rtl;
+      background-color: #f9f9f9;
+      padding: 10px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 400px;
+      margin: 20px auto;
+      background-color: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      font-size: 16px;
+    }
+    th, td {
+      border: 1px solid #eee;
+      padding: 10px;
+      text-align: center;
+    }
+    input[type="number"] {
+      width: 120px;
+      padding: 5px;
+      font-size: 16px;
+    }
+    .output {
+      font-weight: bold;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+<h2>📊 اپلیکیشن تحلیل مظنه طلا</h2>
+
+<table>
+  <tr>
+    <td>💰 قیمت انس جهانی (دلار):</td>
+    <td><input type="number" id="gold" value="2300"></td>
+  </tr>
+  <tr>
+    <td>💵 قیمت دلار بازار آزاد (تومان):</td>
+    <td><input type="number" id="usd" value="62000"></td>
+  </tr>
+  <tr>
+    <td>📉 مظنه تهران (واقعی - تومان):</td>
+    <td><input type="number" id="real" value="14500000"></td>
+  </tr>
+  <tr>
+    <td>📐 مقدار A:</td>
+    <td class="output" id="A_result">-</td>
+  </tr>
+  <tr>
+    <td>🧠 تحلیل بازار:</td>
+    <td class="output" id="analysis">-</td>
+  </tr>
+</table>
+
+<script>
+  function calculate() {
+    const gold = parseFloat(document.getElementById("gold").value);
+    const usd = parseFloat(document.getElementById("usd").value);
+    const real = parseFloat(document.getElementById("real").value);
+    const market = (gold * usd / 9.5742);
+    const A = market - real;
+    let suggestion = "❓ بررسی مجدد";
+    if (A < 100) {
+      suggestion = "🟢 زمان خرید";
+    } else if (A <= 400) {
+      suggestion = "🟡 مشاهده و بررسی بازار";
+    } else if (A > 500) {
+      suggestion = "🔴 زمان فروش";
+    }
+    document.getElementById("A_result").innerText = Math.round(A).toLocaleString();
+    document.getElementById("analysis").innerText = suggestion;
+  }
+
+  document.getElementById("gold").addEventListener("input", calculate);
+  document.getElementById("usd").addEventListener("input", calculate);
+  document.getElementById("real").addEventListener("input", calculate);
+  calculate();
+</script>
+
+</body>
+</html>
